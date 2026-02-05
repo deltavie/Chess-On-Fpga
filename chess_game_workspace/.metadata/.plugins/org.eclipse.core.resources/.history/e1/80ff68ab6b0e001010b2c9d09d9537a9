@@ -1,0 +1,7 @@
+#include "objectUpdate.h"
+#include <list>
+
+
+void addObjectToUpdate(object* obj);
+void removeAllObjectsFromUpdate();
+void updateObjects();

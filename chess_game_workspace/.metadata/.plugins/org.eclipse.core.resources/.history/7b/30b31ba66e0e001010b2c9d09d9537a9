@@ -1,0 +1,7 @@
+#include "camera.h"
+
+void Camera::Update()
+{
+	int xDelta = (int)this->moveTo.X - this->X;
+	int yDelta = (int)this->moveTo.X - this->X;
+}

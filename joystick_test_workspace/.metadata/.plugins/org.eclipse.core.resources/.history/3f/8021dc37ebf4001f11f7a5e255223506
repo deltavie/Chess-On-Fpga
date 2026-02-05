@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include "xil_types.h"
+#include "xtmrctr.h"
+#include "xparameters.h"
+
+#include "xil_io.h"
+#include "xil_exception.h"
+#include "xscugic.h"
+#include <stdlib.h>
+#include <stdbool.h>
+
+int * image_buffer = (int *)0x018D2008;
+
+void VGA_Initialize();
+void VGA_Main();
+#end

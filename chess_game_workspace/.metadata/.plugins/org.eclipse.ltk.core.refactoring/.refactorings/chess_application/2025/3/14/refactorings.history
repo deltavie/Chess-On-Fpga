@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;chess_application/src/timeDelta.h&apos; to &apos;deltaTime.h&apos;" description="Rename resource &apos;timeDelta.h&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/timeDelta.h" name="deltaTime.h" stamp="1743450763325" updateReferences="true"/>
+</session>

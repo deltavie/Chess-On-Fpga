@@ -1,0 +1,12 @@
+#include "button.h"
+
+#ifndef camera_left_right_buttons_h
+#define camera_left_right_buttons_h
+
+class Camera_Left_Button : public Button
+{
+public:
+
+};
+
+#endif

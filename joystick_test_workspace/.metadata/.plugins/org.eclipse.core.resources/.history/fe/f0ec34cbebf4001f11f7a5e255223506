@@ -1,0 +1,9 @@
+#ifndef cursor
+#define cursor
+
+typedef struct Cursor {
+	float X;
+	float Y;
+} Cursor;
+
+#endif

@@ -1,0 +1,22 @@
+#include "cursor.h"
+#include "object.h"
+#include <list>
+
+using namespace std;
+
+#ifndef button_h
+#define button_h
+
+class Button : public object
+{
+public:
+	// Button size.
+	int SizeX, SizeY;
+	// Button activation functions.
+	void checkClick(Cursor &cursor);
+	void checkHover(Cursor &cursor);
+	// Button logic goes here.
+	virtual void onClick();
+};
+
+#endif

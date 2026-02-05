@@ -1,0 +1,38 @@
+#ifndef pawn_promotion_ui_h
+#define pawn_promotion_ui_h
+
+//
+// Buttons.
+//
+class Pawn_Promotion_UI_SelectKnight : public Button
+{
+public:
+	void Init() override;
+	void onClick() override;
+};
+class Pawn_Promotion_UI_SelectBishop : public Button
+{
+public:
+	void Init() override;
+	void onClick() override;
+};
+class Pawn_Promotion_UI_SelectRook : public Button
+{
+public:
+	void Init() override;
+	void onClick() override;
+};
+class Pawn_Promotion_UI_SelectQueen : public Button
+{
+public:
+	void Init() override;
+	void onClick() override;
+};
+
+// Ui class
+class Pawn_Promotion_UI
+{
+public:
+};
+
+#endif

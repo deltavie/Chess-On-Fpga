@@ -1,0 +1,10 @@
+#ifndef cursor_h
+#define cursor_h
+
+class Cursor
+{
+	float X;
+	float Y;
+};
+
+#endif

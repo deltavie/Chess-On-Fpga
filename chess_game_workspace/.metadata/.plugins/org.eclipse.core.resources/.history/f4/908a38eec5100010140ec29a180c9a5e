@@ -1,0 +1,16 @@
+#include "../button.h"
+
+#ifndef Coin_h
+#define Coin_h
+
+class ChessPiece : public Button
+{
+public:
+	// Overrides.
+	void Init() override;
+	void onClick() override;
+	void onClickUp() override;
+	void Update() override;
+};
+
+#endif

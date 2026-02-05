@@ -1,0 +1,16 @@
+#include "../object.h"
+#include "../vec2.h"
+
+#ifndef chess_piece_object_h
+#define chess_piece_object_h
+
+class ChessPiece : public Button
+{
+public:
+	vec2 pickupOffset;
+	bool followCursor = false;
+	void onClick() override;
+	void onClickUp() override;
+};
+
+#endif

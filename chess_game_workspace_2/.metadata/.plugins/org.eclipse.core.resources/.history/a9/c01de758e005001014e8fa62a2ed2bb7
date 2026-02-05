@@ -1,0 +1,6 @@
+int selector_x, selector_y = 0;
+
+void moveSelector(int x, int y)
+{
+
+}

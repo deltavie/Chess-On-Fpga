@@ -1,0 +1,67 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.729496",
+   "Default View_TopLeft":"-173,-178",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 5 -x 1670 -y 280 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 5 -x 1670 -y 300 -defaultsOSRD
+preplace port JA1 -pg 1 -lvl 5 -x 1670 -y 820 -defaultsOSRD
+preplace port JA2 -pg 1 -lvl 5 -x 1670 -y 840 -defaultsOSRD
+preplace port JA3 -pg 1 -lvl 0 -x -100 -y 940 -defaultsOSRD
+preplace port JA4 -pg 1 -lvl 5 -x 1670 -y 860 -defaultsOSRD
+preplace port VGA_HS -pg 1 -lvl 5 -x 1670 -y 440 -defaultsOSRD
+preplace port VGA_VS -pg 1 -lvl 5 -x 1670 -y 460 -defaultsOSRD
+preplace portBus VGA_R -pg 1 -lvl 5 -x 1670 -y 380 -defaultsOSRD
+preplace portBus VGA_G -pg 1 -lvl 5 -x 1670 -y 400 -defaultsOSRD
+preplace portBus VGA_B -pg 1 -lvl 5 -x 1670 -y 420 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 2 -x 690 -y 380 -defaultsOSRD
+preplace inst PmodJSTK2_0 -pg 1 -lvl 4 -x 1490 -y 840 -defaultsOSRD
+preplace inst rst_ps7_0_100M -pg 1 -lvl 2 -x 690 -y 700 -defaultsOSRD
+preplace inst smartconnect_0 -pg 1 -lvl 3 -x 1140 -y 660 -defaultsOSRD
+preplace inst vga_controller_0 -pg 1 -lvl 3 -x 1140 -y 420 -defaultsOSRD
+preplace inst axi_timer_0 -pg 1 -lvl 4 -x 1490 -y 650 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 50 -y 200 -defaultsOSRD
+preplace inst clk_wiz_1 -pg 1 -lvl 3 -x 1140 -y 840 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 2 -x 690 -y 100 -defaultsOSRD
+preplace inst deltaCounter_0 -pg 1 -lvl 1 -x 50 -y -60 -defaultsOSRD
+preplace inst LFSR_0 -pg 1 -lvl 2 -x 690 -y -100 -defaultsOSRD
+preplace netloc PmodJSTK2_0_Pmod_out_pin1_o 1 4 1 NJ 820
+preplace netloc PmodJSTK2_0_Pmod_out_pin2_o 1 4 1 NJ 840
+preplace netloc Pmod_out_pin3_i_0_1 1 0 5 NJ 940 NJ 940 NJ 940 NJ 940 1650
+preplace netloc PmodJSTK2_0_Pmod_out_pin4_o 1 4 1 NJ 860
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 4 -70 30 160 560 980 900 1310
+preplace netloc processing_system7_0_S_AXI_HP0_RCOUNT 1 1 2 210 520 950
+preplace netloc vga_controller_0_VGA_R 1 3 2 NJ 380 NJ
+preplace netloc vga_controller_0_VGA_G 1 3 2 NJ 400 NJ
+preplace netloc vga_controller_0_VGA_B 1 3 2 NJ 420 NJ
+preplace netloc vga_controller_0_VGA_HS 1 3 2 NJ 440 NJ
+preplace netloc vga_controller_0_VGA_VS 1 3 2 NJ 460 NJ
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 3 -60 130 170 530 930
+preplace netloc axi_timer_0_interrupt 1 1 4 220 540 NJ 540 NJ 540 1650
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 0 4 -60 20 150 0 960 760 1330
+preplace netloc rst_ps7_0_100M_interconnect_aresetn 1 2 1 970 680n
+preplace netloc clk_wiz_1_clk_out1 1 3 1 N 840
+preplace netloc clk_wiz_0_clk_out1 1 1 2 180 240 970
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 2 1 990 140n
+preplace netloc proc_sys_reset_0_peripheral_reset 1 2 1 1000 100n
+preplace netloc processing_system7_0_DDR 1 2 3 940J 280 NJ 280 NJ
+preplace netloc smartconnect_0_M03_AXI 1 0 4 -80 810 NJ 810 990J 770 1290
+preplace netloc smartconnect_0_M00_AXI 1 3 1 1320 620n
+preplace netloc smartconnect_0_M01_AXI 1 3 1 1300 640n
+preplace netloc vga_controller_0_M_AXI 1 1 3 200 550 NJ 550 1280
+preplace netloc processing_system7_0_FIXED_IO 1 2 3 950J 300 NJ 300 NJ
+preplace netloc smartconnect_0_M02_AXI 1 3 1 1280 600n
+preplace netloc processing_system7_0_M_AXI_GP0 1 2 1 940 360n
+preplace netloc smartconnect_0_M04_AXI 1 1 3 190 800 1000J 780 1280
+levelinfo -pg 1 -100 50 690 1140 1490 1670
+pagesize -pg 1 -db -bbox -sgen -180 -280 1800 990
+"
+}
+{
+   "da_axi4_cnt":"23",
+   "da_board_cnt":"9",
+   "da_clkrst_cnt":"3",
+   "da_ps7_cnt":"3"
+}

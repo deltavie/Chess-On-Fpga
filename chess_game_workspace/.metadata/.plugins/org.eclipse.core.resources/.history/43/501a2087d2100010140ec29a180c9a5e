@@ -1,0 +1,6 @@
+#ifndef lfsr_h
+#define lfsr_h
+
+void lfsrGetValue();
+
+#endif

@@ -1,0 +1,7 @@
+/*joystick_test_platform*/
+the_ROM_image:
+{
+ [bootloader] <joystick_test_platform/boot/fsbl.elf>
+ <bitstream>
+ <elf,ps7_cortexa9_0>
+}

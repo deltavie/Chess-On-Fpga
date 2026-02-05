@@ -1,0 +1,4 @@
+*.analytics
+IDE.log
+*.log
+*.bak

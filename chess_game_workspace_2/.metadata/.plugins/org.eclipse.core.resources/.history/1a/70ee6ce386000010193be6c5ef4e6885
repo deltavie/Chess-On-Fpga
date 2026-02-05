@@ -1,0 +1,24 @@
+#ifndef sprites_h
+#define sprites_h
+
+namespace sprites {
+	// Size size definition.
+	const static int SPRITE_CHESS_PIECE_SIZE_X = 64;
+	const static int SPRITE_CHESS_PIECE_SIZE_Y = 64;
+
+	// Chess pieces definitions.
+	const static int SPRITE_BLACK_PAWN_X;
+	const static int SPRITE_BLACK_PAWN_Y;
+	const static int SPRITE_BLACK_ROOK_X;
+	const static int SPRITE_BLACK_ROOK_Y;
+	const static int SPRITE_BLACK_KNIGHT_X;
+	const static int SPRITE_BLACK_KNIGHT_Y;
+	const static int SPRITE_BLACK_BISHOP_X;
+	const static int SPRITE_BLACK_BISHOP_Y;
+	const static int SPRITE_BLACK_QUEEN_X;
+	const static int SPRITE_BLACK_QUEEN_Y;
+	const static int SPRITE_BLACK_KING_X;
+	const static int SPRITE_BLACK_KING_Y;
+}
+
+#endif

@@ -1,0 +1,14 @@
+#include "object.h"
+
+#ifndef camera_h
+#define camera_h
+
+class Camera : public object
+{
+public:
+	int X, Y;
+	bool moveRight = false;
+	void Update() override;
+};
+
+#endif

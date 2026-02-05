@@ -1,0 +1,30 @@
+#include "button.h"
+
+// BUTTON CLASS FUNCTIONS
+
+void Button::checkClick(Cursor* cursor)
+{
+	// out of bounding box.
+	if(cursor->X < this->object_x || cursor->X > this->object_x+SizeX || cursor->Y < this->object_y || cursor->Y > this->object_y+SizeY) return;
+	onClick(); // Else do on click.
+	return;
+}
+
+void Button::checkHover(Cursor &cursor)
+{
+	return;
+}
+
+virtual void Button::onClick()
+{
+	return;
+}
+
+// BUTTON FUNCTIONS.
+list<Button*> buttons = {};
+
+void addButtonsToUpdate(object* obj);
+void removeAllButtonsFromUpdate();
+
+// Render objects.
+void checkClick(Button* buttons, int buttons);

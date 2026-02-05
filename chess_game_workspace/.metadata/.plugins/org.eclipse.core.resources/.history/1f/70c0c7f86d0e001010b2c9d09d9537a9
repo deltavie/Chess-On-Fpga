@@ -1,0 +1,6 @@
+#include "object.h"
+
+virtual void object::Update()
+{
+	return;
+}

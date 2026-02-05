@@ -1,0 +1,12 @@
+#ifndef selector_h
+#define selector_h
+
+// Moves selector directly to x,y.
+void moveSelector(int x, int y);
+// Will only move the selector if x and y are read as 0 between every call.
+// Creates a debounced effect.
+void deltaMoveSelector(int x, int y);
+// Return selector position.
+int getSelectorX();
+int getSelectorY();
+#endif

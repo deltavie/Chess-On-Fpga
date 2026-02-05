@@ -1,0 +1,45 @@
+#include "sprites.h"
+
+using namespace spritesH;
+
+spriteData getSpriteData(Sprites spriteName)
+{
+	spriteData data;
+	switch(spriteName)
+	{
+	// Chess pieces.
+	case BLACK_PAWN:
+		break;
+	case BLACK_ROOK:
+		break;
+	case BLACK_KNIGHT:
+		break;
+	case BLACK_BISHOP:
+		break;
+	case BLACK_QUEEN:
+		break;
+	case BLACK_KING:
+		break;
+	case WHITE_PAWN:
+		break;
+	case WHITE_ROOK:
+		break;
+	case WHITE_BISHOP:
+		break;
+	case WHITE_QUEEN:
+		break;
+	case WHITE_KING:
+		break;
+	// Tiles.
+	case BLACK_TILE:
+		break;
+	case WHITE_TILE:
+		break;
+	// UI.
+	case SELECTOR:
+		break;
+	default:
+		break;
+	}
+	return data;
+}

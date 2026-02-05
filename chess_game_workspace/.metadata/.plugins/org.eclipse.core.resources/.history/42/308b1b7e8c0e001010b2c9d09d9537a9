@@ -1,0 +1,13 @@
+#include "deltaTime.h"
+
+static float deltaTime = 0;
+
+float* getDeltaTime()
+{
+	return &deltaTime;
+}
+
+void setTimeDelta(float delta)
+{
+	deltaTime = delta;
+}

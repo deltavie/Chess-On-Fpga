@@ -1,0 +1,19 @@
+#include "object.h"
+#include "vec2.h"
+
+#ifndef camera_h
+#define camera_h
+
+class Camera : public object
+{
+public:
+	// Variables.
+	int X, Y;
+	vec2 moveTo;
+	int cameraTweenDivider = 2;
+	// Functions.
+	void Update() override;
+	void setMoveTo(int X, int Y);
+};
+
+#endif

@@ -1,0 +1,17 @@
+#include "../button.h"
+#include "../object.h"
+
+#ifndef pawn_promotion_ui_h
+#define pawn_promotion_ui_h
+
+class Pawn_Promotion_UI : public Button
+{
+public:
+	// UI elements.
+	object pawnBackground;
+	object
+	void Init() override;
+	void onClick() override;
+};
+
+#endif

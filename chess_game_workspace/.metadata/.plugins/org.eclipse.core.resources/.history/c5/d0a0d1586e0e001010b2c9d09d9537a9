@@ -1,0 +1,15 @@
+#include "object.h"
+#include "vec2.h"
+
+#ifndef camera_h
+#define camera_h
+
+class Camera : public object
+{
+public:
+	int X, Y;
+
+	void Update() override;
+};
+
+#endif

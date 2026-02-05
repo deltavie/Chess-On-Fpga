@@ -1,0 +1,12 @@
+#include "object.h"
+
+#ifndef cursor_h
+#define cursor_h
+
+class Cursor : pub
+{
+	float X;
+	float Y;
+};
+
+#endif

@@ -1,0 +1,12 @@
+#include <stdio.h>
+#include "xil_types.h"
+#include "xtmrctr.h"
+#include "xparameters.h"
+
+#include "xil_io.h"
+#include "xil_exception.h"
+#include "xscugic.h"
+#include <cstdlib>
+
+void VGA_Initialize();
+void VGA_Main();

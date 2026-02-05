@@ -1,0 +1,12 @@
+#include "object.h"
+
+#ifndef camera_h
+#define camera_h
+
+class Camera : public object
+{
+public:
+	int X, Y;
+};
+
+#endif

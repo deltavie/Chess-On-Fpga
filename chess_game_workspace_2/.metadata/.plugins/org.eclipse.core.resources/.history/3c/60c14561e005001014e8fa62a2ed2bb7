@@ -1,0 +1,13 @@
+#ifndef selector_h
+#define selector_h
+
+class Selector
+{
+public:
+	// Moves selector directly to x,y.
+	void moveSelector(int x, int y);
+	// Return selector position.
+	int getSelectorX();
+	int getSelectorY();
+};
+#endif

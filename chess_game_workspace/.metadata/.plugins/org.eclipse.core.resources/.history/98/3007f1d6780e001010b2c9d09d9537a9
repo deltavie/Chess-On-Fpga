@@ -1,0 +1,31 @@
+#include "camera_left_right_buttons.h"
+
+// LEFT BUTTON
+void Camera_Left_Button::Init()
+{
+	Sprites::spriteData data;
+	data = Sprites::getSpriteData(Sprites::spriteNames::LEFT_TRIANGLE_BUTTON);
+	selector.sprite_x = data.x;
+	selector.sprite_y = data.y;
+	selector.sprite_width = data.width;
+	selector.sprite_height = data.height;
+	selector.object_x = 0;
+	selector.object_y = 0;
+	selector.render_zIndex = 3;
+}
+
+void
+
+// RIGHT BUTTON
+void Camera_Right_Button::Init()
+{
+	Sprites::spriteData data;
+	data = Sprites::getSpriteData(Sprites::spriteNames::RIGHT_TRIANGLE_BUTTON);
+	selector.sprite_x = data.x;
+	selector.sprite_y = data.y;
+	selector.sprite_width = data.width;
+	selector.sprite_height = data.height;
+	selector.object_x = 0;
+	selector.object_y = 0;
+	selector.render_zIndex = 3;
+}

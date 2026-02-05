@@ -1,0 +1,12 @@
+#ifndef deltaTime_h
+#define deltaTime_h
+
+class deltaTimeClass
+{
+public:
+	static long deltaTime;
+};
+long getDeltaTime();
+void setDeltaTime(long dTime);
+
+#endif

@@ -1,0 +1,19 @@
+#include <stdio.h>
+#include "xil_types.h"
+#include "xtmrctr.h"
+#include "xparameters.h"
+
+#include "xil_io.h"
+#include "xil_exception.h"
+#include "xscugic.h"
+#include <stdlib.h>
+#include <stdbool.h>
+
+#ifndef vga_h
+#define vga_h
+
+#define VGA_FRONT_BUFFER 0x018D2008
+
+void VGA_Initialize();
+void VGA_Main(int* buffer);
+#endif

@@ -1,0 +1,18 @@
+#include "camera.h"
+
+Camera::Update()
+{
+	if(moveRight == true){
+		if(this->X < 1000){
+			this->X += 1;
+		}else{
+			moveRight = false;
+		}
+	}else{
+		if(this->X > 0){
+			this->X -= 1;
+		}else{
+			moveRight = true;
+		}
+	}
+}

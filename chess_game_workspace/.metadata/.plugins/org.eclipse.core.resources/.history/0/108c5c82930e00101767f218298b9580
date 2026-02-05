@@ -1,0 +1,60 @@
+#include "pawn_promotion_ui.h"
+
+void Pawn_Promotion_UI::Init()
+{
+	this->SizeX = 64*4;
+	this->SizeY = 64;
+	Sprites::spriteData data;
+	data = Sprites::getSpriteData(Sprites::spriteNames::SELECT_PIECE_BACKGROUND_TILE);
+	this->sprite_x = data.x;
+	this->sprite_y = data.y;
+	this->sprite_width = data.width;
+	this->sprite_height = data.height;
+	this->object_x = 0;
+	this->object_y = 0;
+	this->render_Visible = false;
+	this->render_zIndex = -1;
+	// backgrounds
+	this->knightBackground.sprite_x = data.x;
+	this->knightBackground.sprite_y = data.y;
+	this->knightBackground.sprite_width = data.width;
+	this->knightBackground.sprite_height = data.height;
+	this->knightBackground.object_x = 0;
+	this->knightBackground.object_y = 0;
+	this->knightBackground.render_Visible = false;
+	this->knightBackground.render_zIndex = 4;
+
+	this->bishopBackground.sprite_x = data.x;
+	this->bishopBackground.sprite_y = data.y;
+	this->bishopBackground.sprite_width = data.width;
+	this->bishopBackground.sprite_height = data.height;
+	this->bishopBackground.object_x = 0;
+	this->bishopBackground.object_y = 0;
+	this->bishopBackground.render_Visible = false;
+	this->bishopBackground.render_zIndex = 4;
+
+	this->rookBackground.sprite_x = data.x;
+	this->rookBackground.sprite_y = data.y;
+	this->rookBackground.sprite_width = data.width;
+	this->rookBackground.sprite_height = data.height;
+	this->rookBackground.object_x = 0;
+	this->rookBackground.object_y = 0;
+	this->rookBackground.render_Visible = false;
+	this->rookBackground.render_zIndex = 4;
+
+	this->knightBackground.sprite_x = data.x;
+	this->knightBackground.sprite_y = data.y;
+	this->knightBackground.sprite_width = data.width;
+	this->knightBackground.sprite_height = data.height;
+	this->knightBackground.object_x = 0;
+	this->knightBackground.object_y = 0;
+	this->knightBackground.render_Visible = false;
+	this->knightBackground.render_zIndex = 4;
+}
+
+void Pawn_Promotion_UI::OpenMenu()
+{
+
+}
+
+

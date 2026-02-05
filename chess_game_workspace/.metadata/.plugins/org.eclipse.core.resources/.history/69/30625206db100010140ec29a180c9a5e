@@ -1,0 +1,24 @@
+#include "../button.h"
+#include "../vec2.h"
+
+#ifndef Coin_h
+#define Coin_h
+
+class Coin : public Button
+{
+public:
+	// Pickup logic.
+	vec2 pickupOffset;
+	bool followCursor = false;
+	// Spin logic.
+	float timeBetweenFrames = 0.2f;
+	bool isSpinning = false;
+	int currentSprite = 0;
+	// Overrides.
+	void Init() override;
+	void onClick() override;
+	void onClickUp() override;
+	void Update() override;
+};
+
+#endif

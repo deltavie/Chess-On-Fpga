@@ -1,0 +1,9 @@
+#ifndef deltaTime_h
+#define deltaTime_h
+
+namespace engine
+{
+	extern static long deltaTime;
+}
+
+#endif

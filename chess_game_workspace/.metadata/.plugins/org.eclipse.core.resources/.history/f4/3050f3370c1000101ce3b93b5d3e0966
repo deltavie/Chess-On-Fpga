@@ -1,0 +1,10 @@
+#include "sharedddr.h"
+
+#ifndef deltaTime_h
+#define deltaTime_h
+
+#define deltaTime (long unsigned int*)DELTA_TIME_PTR
+
+void markDeltaTime();
+
+#endif

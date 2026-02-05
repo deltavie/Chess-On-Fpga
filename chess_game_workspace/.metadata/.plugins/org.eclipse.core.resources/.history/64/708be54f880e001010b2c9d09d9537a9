@@ -1,0 +1,10 @@
+#ifndef deltaTime_h
+#define deltaTime_h
+
+class deltaTime
+{
+public:
+	volatile static long deltaSeconds = 0;
+};
+
+#endif

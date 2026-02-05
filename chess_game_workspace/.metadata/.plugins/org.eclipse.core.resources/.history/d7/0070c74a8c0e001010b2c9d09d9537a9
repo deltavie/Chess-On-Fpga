@@ -1,0 +1,3 @@
+#include "deltaTime.h"
+
+float engine::deltaTime = 1;

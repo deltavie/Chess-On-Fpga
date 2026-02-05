@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="joystick_test" location="C:/Users/ericD/Xilinx/ENSC-452/joystick_test_workspace/joystick_test" platform="C:/Users/ezt/Downloads/ENSC-452/joystick_test_workspace/joystick_test_platform/export/joystick_test_platform/joystick_test_platform.xpfm" platformUID="xilinx:zed::0.0(custom)" systemProject="joystick_test_system" sysConfig="joystick_test_platform" runtime="C/C++" cpu="standalone_domain" cpuInstance="ps7_cortexa9_0" os="standalone" mssSignature="83e5a48c8571739e3013ccd10eb3daec">
+  <configuration name="Debug" id="xilinx.gnu.armv7.exe.debug.808789942">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.armv7.exe.release.1196878605" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>

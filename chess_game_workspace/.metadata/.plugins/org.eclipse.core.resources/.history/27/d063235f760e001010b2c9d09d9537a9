@@ -1,0 +1,18 @@
+#include "button.h"
+
+void Button::checkClick(Cursor &cursor)
+{
+	// out of bounding box.
+	if(cursor->X < this->object_x || cursor->X > this->object_x+SizeX || cursor->Y < this->object_y || cursor->Y > this->object_y+SizeY) return;
+	return;
+}
+
+void Button::checkHover(Cursor &cursor)
+{
+	return;
+}
+
+virtual void Button::onClick()
+{
+	return;
+}

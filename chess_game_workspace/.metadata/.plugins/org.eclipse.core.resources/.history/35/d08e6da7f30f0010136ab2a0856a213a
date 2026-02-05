@@ -1,0 +1,9 @@
+#include <stdint.h>
+
+#ifndef deltaTime_h
+#define deltaTime_h
+
+void markDeltaTime();
+uint32_t
+
+#endif

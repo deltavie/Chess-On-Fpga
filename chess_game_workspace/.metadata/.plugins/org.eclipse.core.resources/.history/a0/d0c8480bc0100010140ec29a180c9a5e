@@ -1,0 +1,8 @@
+#include "../object.h"
+
+#ifndef chess_pieces_object_h
+#define chess_pieces_object_h
+
+
+
+#endif

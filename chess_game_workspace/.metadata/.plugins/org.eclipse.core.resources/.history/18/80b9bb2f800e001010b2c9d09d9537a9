@@ -1,0 +1,16 @@
+#include "object.h"
+
+#ifndef cursor_h
+#define cursor_h
+
+class Cursor : public object
+{
+public:
+	// Positions relative to screen space.
+	float relativeX, relativeY;
+	// Final positions in world space, camera + relative.
+	float X;
+	float Y;
+};
+
+#endif

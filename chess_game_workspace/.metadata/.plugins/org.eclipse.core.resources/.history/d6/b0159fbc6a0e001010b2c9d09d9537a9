@@ -1,0 +1,9 @@
+#ifndef camera_h
+#define camera_h
+
+class Camera {
+public:
+	int X, Y;
+};
+
+#endif

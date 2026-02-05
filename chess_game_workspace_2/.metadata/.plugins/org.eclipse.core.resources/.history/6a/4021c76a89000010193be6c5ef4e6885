@@ -1,0 +1,95 @@
+#include <stdio.h>
+#include "chessboard.h"
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+int main() {
+    chessboard board;
+	board.init();
+	cout << "\r\nInitial board state\r\n";
+    board.printBoard();
+
+    int row_src = 6;    
+    int col_src = 4;     
+    int row_dest = 4;    
+    int col_dest = 4;   
+    board.selectPiece(row_src, col_src);
+    bool movegood = board.makeMove(row_src, col_src, row_dest, col_dest);
+	if (movegood) {
+		cout << "\r\n e2 to e4 pawn push success \r\n";
+	} else {
+		cout << "\r\n Pawn push failed on e2 to e4 \r\n";
+	}
+    cout << "\r\n updated board after pawn push\r\n";
+    board.printBoard();
+
+    row_src = 1;   
+    col_src = 3;     
+    row_dest = 3;    
+    col_dest = 3;    
+    board.selectPiece(row_src, col_src);
+    movegood = board.makeMove(row_src, col_src, row_dest, col_dest);
+    cout << "\r\n pawn push on opposite side\r\n";
+    board.printBoard();
+
+    row_src = 4; 
+    col_src = 4;    
+    row_dest = 3;
+    col_dest = 3;   
+    board.selectPiece(row_src, col_src);
+    movegood = board.makeMove(row_src, col_src, row_dest, col_dest);
+    cout << "\r\n white takes black pawn\r\n";
+    board.printBoard();
+
+    row_src = 1; 
+    col_src = 6;    
+    row_dest = 2;
+    col_dest = 6;   
+    board.selectPiece(row_src, col_src);
+    movegood = board.makeMove(row_src, col_src, row_dest, col_dest);
+    cout << "\r\n pawn push from 1,6 to 2,6\r\n";
+    board.printBoard();
+
+    row_src = 7; 
+    col_src = 1;    
+    row_dest = 5;
+    col_dest = 2;   
+    board.selectPiece(row_src, col_src);
+    movegood = board.makeMove(row_src, col_src, row_dest, col_dest);
+    cout << "\r\n knight jump from 7,1 to 5,2\r\n";
+    board.printBoard();
+
+    row_src = 0; 
+    col_src = 2;    
+    row_dest = 4;
+    col_dest = 6;   
+    board.selectPiece(row_src, col_src);
+    movegood = board.makeMove(row_src, col_src, row_dest, col_dest);
+    cout << "\r\n bishop jump from 0,2 to 4,6\r\n";
+    board.printBoard();
+
+    row_src = 7; 
+    col_src = 3;    
+    row_dest = 4;
+    col_dest = 6;   
+    board.selectPiece(row_src, col_src);
+    movegood = board.makeMove(row_src, col_src, row_dest, col_dest);
+    cout << "\r\n qxB on 4,6\r\n";
+    board.printBoard();
+
+    int boardarr[64] = {0}; 
+
+    board.getBoardArray(boardarr);
+
+    cout << "Board array: " << endl;
+    for (int row = 0; row < 8; row++) {
+        for (int col = 0; col < 8; col++) {
+            int index = row * 8 + col;
+            cout << setw(2) << boardarr[index] << " ";
+        }
+        cout << endl; 
+    }
+    return 0;
+}

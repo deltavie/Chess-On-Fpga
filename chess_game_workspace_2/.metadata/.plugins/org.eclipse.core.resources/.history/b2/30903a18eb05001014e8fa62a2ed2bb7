@@ -1,0 +1,86 @@
+#include "vga.h"
+#include "timer_interrupt.h"
+
+#include "render.h"
+
+// Timer interrupt.
+XTmrCtr VGA_TimerInstancePtr;
+bool TIMER_INTR_FLG = false;
+
+// Image buffers.
+int NUM_BYTES_BUFFER = 5242880;
+int* buffer_displayed =  (int *)0x00900000;
+int* buffer_back = (int *)0x018D2008;
+int* buffer_storage_1 = (int*) 0x020BB00C;
+
+// Refresh.
+int refresh_rate = 0xFFC9117F; // 30 fps.
+//int refresh_rate = 0xFFE17B7F; //60 fps.
+
+// Return buffer pointers.
+int VGA_GetBufferSize()
+{
+	return NUM_BYTES_BUFFER;
+}
+
+int* VGA_GetBackBuffer()
+{
+	return buffer_back;
+}
+
+int* VGA_GetDisplayedBuffer()
+{
+	return buffer_displayed;
+}
+
+int* VGA_GetStorageBuffer(StorageBuffers buffer){
+	switch(buffer) {
+	case BUFFER_1:
+		return buffer_storage_1;
+		break;
+	default:
+		return buffer_storage_1;
+		break;
+	}
+}
+
+// Interrupt handler.
+// typedef XTmrCtr_Handler in xtmrctr.h
+void VGA_Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber)
+{
+	TIMER_INTR_FLG = true;
+	XTmrCtr_Stop(data,TmrCtrNumber);
+	XTmrCtr_Reset(data,TmrCtrNumber);
+	// Render Stuff
+	renderObjects(buffer_back);
+	//Update Stuff
+	VGA_Main(buffer_back);
+	//Restart.
+	Timer_Interrupt_Start(&VGA_TimerInstancePtr, 0);
+}
+
+// Clear buffers, setup interrupt.
+void VGA_Initialize()
+{
+	// Setup interrupt.
+	Timer_Interrupt_Initialize(&VGA_TimerInstancePtr, refresh_rate, (XTmrCtr_Handler)VGA_Timer_InterruptHandler);
+
+	// Clear buffers.
+	for(int y=0; y<VGA_HEIGHT; y++)
+	{
+		for(int x=0; x<VGA_WIDTH; x++)
+		{
+			buffer_displayed[y*VGA_WIDTH + x] = 0;
+			buffer_back[y*VGA_WIDTH + x] = 0;
+		}
+	}
+
+	// Start interrupt.
+	Timer_Interrupt_Start(&VGA_TimerInstancePtr, 0);
+}
+
+// Copy buffer to display buffer.
+void VGA_Main(int* buffer)
+{
+	memcpy(buffer_displayed, buffer, NUM_BYTES_BUFFER);
+}

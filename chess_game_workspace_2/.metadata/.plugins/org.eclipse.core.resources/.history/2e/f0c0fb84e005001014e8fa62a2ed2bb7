@@ -1,0 +1,7 @@
+#include <stdio.h>
+
+void Selector::moveSelector(int x, int y)
+{
+	selector_x = x;
+	selector_y = y;
+}

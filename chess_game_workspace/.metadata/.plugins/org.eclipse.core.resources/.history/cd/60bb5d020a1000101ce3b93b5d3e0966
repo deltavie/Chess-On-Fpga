@@ -1,0 +1,14 @@
+#include <stdint.h>
+
+#ifndef shared_ddr
+#define shared_ddr
+
+#define SHARED_MEMORY_BASE 0x1F000000
+#define GAME_TIMER_INTR_FLG_PTR SHARED_MEMORY_BASE
+#define BUFFER_1_WRITE_COMPLETE_PTR SHARED_MEMORY_BASE+sizeof(bool)
+#define BUFFER_1_READ_COMPLETE_PTR BUFFER_1_WRITE_COMPLETE_PTR+sizeof(bool)
+#define BUFFER_2_WRITE_COMPLETE_PTR BUFFER_1_READ_COMPLETE_PTR+sizeof(bool)
+#define BUFFER_2_READ_COMPLETE_PTR BUFFER_2_WRITE_COMPLETE_PTR+sizeof(bool)
+#define DELTA_TIME_PTR BUFFER_2_READ_COMPLETE_PTR+sizeof(long unsigned short)
+
+#endif

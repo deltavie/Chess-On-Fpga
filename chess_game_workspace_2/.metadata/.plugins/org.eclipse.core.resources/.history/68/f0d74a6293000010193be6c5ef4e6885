@@ -1,0 +1,111 @@
+#include "sprites.h"
+
+using namespace spritesH;
+
+spriteData getSpriteData(spriteNames::Sprites spriteName)
+{
+	spriteData data;
+	switch(spriteName)
+	{
+	// Chess pieces.
+	case BLACK_PAWN:
+		data.x = 64*3;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case BLACK_ROOK:
+		data.x = 64*5;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case BLACK_KNIGHT:
+		data.x = 64*2;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case BLACK_BISHOP:
+		data.x = 64*0;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case BLACK_QUEEN:
+		data.x = 64*4;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case BLACK_KING:
+		data.x = 64*1;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case WHITE_PAWN:
+		data.x = 64*3;
+		data.y = 64*1;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case WHITE_ROOK:
+		data.x = 64*5;
+		data.y = 64*1;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case WHITE_KNIGHT:
+		data.x = 64*2;
+		data.y = 64*1;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case WHITE_BISHOP:
+		data.x = 64*0;
+		data.y = 64*1;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case WHITE_QUEEN:
+		data.x = 64*4;
+		data.y = 64*1;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case WHITE_KING:
+		data.x = 64*1;
+		data.y = 64*1;
+		data.width = 64;
+		data.height = 64;
+		break;
+	// Tiles.
+	case BLACK_TILE:
+		data.x = 64*6;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	case WHITE_TILE:
+		data.x = 64*6;
+		data.y = 64*1;
+		data.width = 64;
+		data.height = 64;
+		break;
+	// UI.
+	case SELECTOR:
+		data.x = 64*7;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	default:
+		data.x = 64*7;
+		data.y = 64*0;
+		data.width = 64;
+		data.height = 64;
+		break;
+	}
+	return data;
+}

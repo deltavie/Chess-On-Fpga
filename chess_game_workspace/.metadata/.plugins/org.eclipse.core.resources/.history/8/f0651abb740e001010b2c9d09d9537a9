@@ -1,0 +1,19 @@
+#include "cursor.h"
+#include "object.h"
+
+#ifndef button_h
+#define button_h
+
+class Button : public object
+{
+public:
+	// Button size.
+	int SizeX, SizeY;
+	// Button activation check.
+	void onClick();
+	void onHover();
+	// Button logic goes here.
+	virtual void ButtonFunction();
+};
+
+#endif

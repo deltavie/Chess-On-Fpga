@@ -1,0 +1,6 @@
+#ifndef selector_h
+#define selector_h
+
+// Will only move the selector if x and y are read as 0 between every call.
+void moveSelector(int x, int y);
+#endif

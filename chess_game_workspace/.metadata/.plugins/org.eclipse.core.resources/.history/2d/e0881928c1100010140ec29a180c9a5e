@@ -1,0 +1,13 @@
+#include "../object.h"
+
+#ifndef chess_piece_object_h
+#define chess_piece_object_h
+
+class ChessPiece : public Button
+{
+public:
+	void onClick() override;
+	void onClickUp() override;
+};
+
+#endif

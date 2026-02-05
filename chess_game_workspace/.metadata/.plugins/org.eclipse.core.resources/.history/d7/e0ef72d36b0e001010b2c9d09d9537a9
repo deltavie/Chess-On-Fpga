@@ -1,0 +1,23 @@
+#include "objectUpdate.h"
+#include <list>
+
+list<object*> objectsToUpdate = {};
+
+// storage buffers.
+int* storageBuffer = VGA_GetBuffer(STR_BUFFER_1);
+int bufferSize = VGA_GetBufferSize();
+
+// Add an object to render list.
+void addObjectToRender(object* obj)
+{
+	objectsToRender.push_back(obj);
+}
+// Empty render list.
+void removeAllObjectsFromRender()
+{
+	objectsToRender.clear();
+}
+
+void addObjectToUpdate(object* obj);
+void removeAllObjectsFromUpdate();
+void updateObjects();

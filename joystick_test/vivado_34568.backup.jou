@@ -1,0 +1,43 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Tue Apr  1 15:18:18 2025
+# Process ID: 34568
+# Current directory: C:/Users/ezt/Downloads/ENSC-452/joystick_test
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent36964 C:\Users\ezt\Downloads\ENSC-452\joystick_test\joystick_test.xpr
+# Log file: C:/Users/ezt/Downloads/ENSC-452/joystick_test/vivado.log
+# Journal file: C:/Users/ezt/Downloads/ENSC-452/joystick_test\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/ezt/Downloads/ENSC-452/joystick_test/joystick_test.xpr
+update_compile_order -fileset sources_1
+export_ip_user_files -of_objects  [get_files C:/Users/ezt/Downloads/ENSC-452/joystick_test/joystick_test.srcs/sources_1/new/deltaCounter.vhd] -no_script -reset -force -quiet
+remove_files  C:/Users/ezt/Downloads/ENSC-452/joystick_test/joystick_test.srcs/sources_1/new/deltaCounter.vhd
+file delete -force C:/Users/ezt/Downloads/ENSC-452/joystick_test/joystick_test.srcs/sources_1/new/deltaCounter.vhd
+create_peripheral sfu.ca user deltaCounter 1.0 -dir C:/Users/ezt/Downloads/ENSC-452/joystick_test/../ip_repo
+add_peripheral_interface S00_AXI -interface_mode slave -axi_type lite [ipx::find_open_core sfu.ca:user:deltaCounter:1.0]
+generate_peripheral -driver -bfm_example_design -debug_hw_example_design [ipx::find_open_core sfu.ca:user:deltaCounter:1.0]
+write_peripheral [ipx::find_open_core sfu.ca:user:deltaCounter:1.0]
+set_property  ip_repo_paths  {C:/Users/ezt/Downloads/ENSC-452/joystick_test/../ip_repo/deltaCounter_1.0 C:/Users/ezt/Downloads/ENSC-452/sources/vivado-library-master C:/Users/ezt/Downloads/ENSC-452/sources/ip} [current_project]
+update_ip_catalog -rebuild
+ipx::edit_ip_in_project -upgrade true -name edit_deltaCounter_v1_0 -directory C:/Users/ezt/Downloads/ENSC-452/joystick_test/../ip_repo c:/Users/ezt/Downloads/ENSC-452/ip_repo/deltaCounter_1.0/component.xml
+update_compile_order -fileset sources_1
+current_project joystick_test
+current_project edit_deltaCounter_v1_0
+close [ open C:/Users/ezt/Downloads/ENSC-452/sources/vhdl/deltaCounter.vhd w ]
+add_files C:/Users/ezt/Downloads/ENSC-452/sources/vhdl/deltaCounter.vhd
+update_compile_order -fileset sources_1
+create_peripheral sfu.ca user deltaTimer 1.0 -dir C:/Users/ezt/Downloads/ENSC-452/joystick_test/../ip_repo
+add_peripheral_interface S00_AXI -interface_mode slave -axi_type lite [ipx::find_open_core sfu.ca:user:deltaTimer:1.0]
+generate_peripheral -driver -bfm_example_design -debug_hw_example_design [ipx::find_open_core sfu.ca:user:deltaTimer:1.0]
+write_peripheral [ipx::find_open_core sfu.ca:user:deltaTimer:1.0]
+current_project joystick_test
+set_property  ip_repo_paths  {C:/Users/ezt/Downloads/ENSC-452/joystick_test/../ip_repo/deltaTimer_1.0 C:/Users/ezt/Downloads/ENSC-452/ip_repo/deltaCounter_1.0 C:/Users/ezt/Downloads/ENSC-452/sources/vivado-library-master C:/Users/ezt/Downloads/ENSC-452/sources/ip} [current_project]
+update_ip_catalog -rebuild
+ipx::edit_ip_in_project -upgrade true -name edit_deltaTimer_v1_0 -directory C:/Users/ezt/Downloads/ENSC-452/joystick_test/../ip_repo c:/Users/ezt/Downloads/ENSC-452/ip_repo/deltaTimer_1.0/component.xml
+current_project joystick_test
+current_project edit_deltaTimer_v1_0
+update_compile_order -fileset sources_1
+close_project
+close_project

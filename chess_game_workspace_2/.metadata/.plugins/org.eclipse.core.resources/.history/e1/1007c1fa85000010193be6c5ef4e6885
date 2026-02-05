@@ -1,0 +1,33 @@
+ifndef game_render_h
+#define game_render_h
+
+#include "chessboard.h"
+#include <list>
+
+using std::list;
+
+class chessboard;
+
+// implementation should reuse lots of logic from vga.h / .cpp ideally
+
+class gameRenderer {
+    private:
+        chessboard* board;
+
+        void clearRenderObjs();
+        void createPieces();
+        void createBoard();
+
+    public:
+        gameRenderer(chessboard* board);
+        ~gameRenderer();
+
+        // sync render obj to bb state
+        void synchBoard();
+        void render(int* vgaBuffer);
+
+        // pull from cursor?
+
+};  
+
+#endif

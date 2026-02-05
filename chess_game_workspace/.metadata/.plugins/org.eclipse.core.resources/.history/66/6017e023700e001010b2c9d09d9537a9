@@ -1,0 +1,15 @@
+#include "camera.h"
+
+void Camera::Update()
+{
+	float xDelta = this->moveTo.X - this->X;
+	float yDelta = this->moveTo.Y - this->Y;
+	this->X = (int)(this->X + xDelta/cameraTweenDivider);
+	this->Y = (int)(this->Y + yDelta/cameraTweenDivider);
+}
+
+void Camera::setMoveTo(int X, int Y)
+{
+	this->moveTo.X = X;
+	this->moveTo.Y = Y;
+}

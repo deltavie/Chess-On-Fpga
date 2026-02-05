@@ -1,0 +1,8 @@
+#include "camera_left_right_buttons.h"
+
+class Camera_Left_Button : public Button
+{
+public:
+	void Init() override;
+	void onClick() override;
+};

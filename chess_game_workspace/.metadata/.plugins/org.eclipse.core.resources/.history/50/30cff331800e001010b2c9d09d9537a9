@@ -1,0 +1,14 @@
+#include "object.h"
+
+#ifndef cursor_h
+#define cursor_h
+
+class Cursor : public object
+{
+public:
+	// Final positions;
+	float X;
+	float Y;
+};
+
+#endif

@@ -1,0 +1,23 @@
+#include "../button.h"
+#include "../object.h"
+#include "../sprites.h"
+
+#ifndef pawn_promotion_ui_h
+#define pawn_promotion_ui_h
+
+class Pawn_Promotion_UI : public Button
+{
+public:
+	// Promotion information;
+	int promotionXPosition;
+	int promotionYPosition;
+	int promotionColor; // 0 = white, 1 = black
+	// Overrides
+	void Init() override;
+	void onClick() override;
+	// Functions.
+	void OpenMenu();
+	void CloseMenu();
+};
+
+#endif

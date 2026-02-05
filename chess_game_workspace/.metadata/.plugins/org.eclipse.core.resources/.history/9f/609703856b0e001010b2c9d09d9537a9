@@ -1,0 +1,17 @@
+#include "object.h"
+#include "camera.h"
+#include <list>
+
+using namespace std;
+
+#ifndef objectUpdate_h
+#define objectUpdate_h
+
+// Update render lists.
+void addObjectToUpdate(object* obj);
+void removeAllObjectsFromUpdate();
+
+// Render objects.
+void renderObjects(Camera* camera);
+
+#endif

@@ -1,0 +1,3 @@
+#include "deltaTime.h"
+
+long engine::deltaTime = 0;

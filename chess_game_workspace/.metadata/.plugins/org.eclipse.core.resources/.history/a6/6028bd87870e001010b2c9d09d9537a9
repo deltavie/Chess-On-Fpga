@@ -1,0 +1,9 @@
+#ifndef deltaTime_h
+#define deltaTime_h
+
+static long deltaTime;
+
+long getDeltaTime();
+void setDeltaTime(long dTime);
+
+#endif

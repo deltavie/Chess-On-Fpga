@@ -1,0 +1,15 @@
+#include "cursor.h"
+#include "object.h"
+
+#ifndef button_h
+#define button_h
+
+class Button : public object
+{
+public:
+	// Button position and size.
+	int X, Y;
+	int SizeX, SizeY;
+};
+
+#endif

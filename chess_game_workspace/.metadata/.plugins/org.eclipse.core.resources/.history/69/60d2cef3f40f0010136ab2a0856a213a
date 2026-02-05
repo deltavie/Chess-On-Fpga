@@ -1,0 +1,18 @@
+#include <stdint.h>
+#include "deltaTime.h"
+#include "shared_ddr.h"
+#include "xbasic_types.h"
+#include "xparameters.h"
+
+Xuint32 *baseaddr_p = (Xuint32 *)0x1F000000;
+
+void markDeltaTime()
+{
+	uint32_t* dT = &DELTA_TIME_PTR;
+	// Write to reg0.
+	*(baseaddr_p+0) = 0x00000001;
+	// Read reg1.
+	dT = (uint32_t)*(baseaddr_p+1);
+	// Write to reg0.
+	*(baseaddr_p+0) = 0x00000000;
+}

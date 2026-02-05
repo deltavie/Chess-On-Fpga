@@ -1,0 +1,8 @@
+#ifndef deltaTime_h
+#define deltaTime_h
+
+// Pass base address pointer to delta time.
+void initDeltaTime(long unsigned int *baseaddr_ptr);
+void markDeltaTime();
+
+#endif

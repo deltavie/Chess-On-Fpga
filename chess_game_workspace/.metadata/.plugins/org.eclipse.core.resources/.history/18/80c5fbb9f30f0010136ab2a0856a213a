@@ -1,0 +1,9 @@
+#include <stdint.h>
+#include "deltaTime.h"
+#include "shared_ddr.h"
+
+void markDeltaTime()
+{
+	uint32_t* dT = &DELTA_TIME_PTR;
+	return *dT;
+}

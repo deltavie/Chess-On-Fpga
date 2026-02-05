@@ -1,0 +1,108 @@
+#include "render.h"
+#include "vga.h"
+
+list<object*> objectsToRender = {};
+
+// storage buffers.
+int* storageBuffer = VGA_GetBuffer(STR_BUFFER_1);
+int bufferSize = VGA_GetBufferSize();
+
+// Add an object to render list.
+void addObjectToRender(object* obj)
+{
+	objectsToRender.push_back(obj);
+}
+// Empty render list.
+void removeAllObjectsFromRender()
+{
+	objectsToRender.clear();
+}
+
+// Render objects.
+void renderObjects(Camera* camera)
+{
+	// Get available buffer.
+	VGA_Buffers canUseBuffer = VGA_GetAvailableBuffer();
+	if(canUseBuffer == NO_BUFFER) return;
+	int* writeBuffer = VGA_GetBuffer(canUseBuffer);
+	// Lock buffer for use.
+	VGA_SetWriteCompleteFlag(canUseBuffer, false);
+	// Sort render list by z index
+	objectsToRender.sort([](const auto &f, const auto &s)
+		{
+			return f->render_zIndex < s->render_zIndex;
+		}
+	);
+	// Cleanup buffer. Assuming buffer we receive from VGA is CLEAN!!!
+	// render objects by writing to buffer
+	// declare variables for use:
+	int readX, readY; // storage buffer top left corner read position
+	int sizeX, sizeY; // sprite size
+	int writeX, writeY; // display buffer top left corner write position
+	int readPixelX[4], readPixelY[4], readPixel[4]; // storage buffer read pixel location
+	int writePixelX[4], writePixelY[4], writeIndex[4]; // display buffer write pixel location.
+	for(object* obj : objectsToRender)
+	{
+		if(obj->render_Visible == false) continue; // Skip invisible objects.
+		// Get positions.
+		readX = obj->sprite_x;
+		readY = obj->sprite_y;
+		sizeX = obj->sprite_width;
+		sizeY = obj->sprite_height;
+		writeX = camera->X + obj->object_x;
+		writeY = camera->Y + obj->object_y;
+		// Skip objects that start out of bounds.
+		if(writeX > VGA_WIDTH) continue;
+		if(writeY > VGA_HEIGHT) continue;
+		// Copy from storage buffer to back buffer.
+		// Loop unroll
+		for(int yIter = 0; yIter < sizeY; yIter)
+		{
+			for(int xIter = 0; xIter < sizeX; xIter)
+			{
+				// Check if pixel in is black skip otherwise saves computation.
+				readPixelY[0] = readY+yIter;
+				readPixelX[0] = readX+xIter;
+				readPixel[0] = storageBuffer[readPixelY[0]*VGA_WIDTH+readPixelX[0]];
+				readPixelY[1] = readY+yIter;
+				readPixelX[1] = readX+xIter+1;
+				readPixel[1] = storageBuffer[readPixelY[0]*VGA_WIDTH+readPixelX[0]];
+				readPixelY[1] = readY+yIter+1;
+				readPixelX[1] = readX+xIter;
+				readPixel[1] = storageBuffer[readPixelY[1]*VGA_WIDTH+readPixelX[1]];
+				readPixelY[2] = readY+yIter+1;
+				readPixelX[2] = readX+xIter+1;
+				readPixel[2] = storageBuffer[readPixelY[2]*VGA_WIDTH+readPixelX[2]];
+				// Skip black pixels.
+				if(readPixel == 0) continue;
+				// Perform write calculations only if not transparent.
+				writePixelY[0] = writeY+yIter;
+				writePixelX[0] = writeX+xIter;
+				writePixelY[1] = writeY+yIter;
+				writePixelX[1] = writeX+xIter+1;
+				writePixelY[2] = writeY+yIter+1;
+				writePixelX[2] = writeX+xIter;
+				writePixelY[3] = writeY+yIter+1;
+				writePixelX[3] = writeX+xIter+1;
+				if(writePixelX[0] <= 0 || writePixelX[0] >= VGA_WIDTH) continue; // Skip if out of x range.
+				if(writePixelY[0] <= 0 || writePixelY[0] >= VGA_HEIGHT) continue; // skip if out of y range.
+				if(writePixelX[3] <= 0 || writePixelX[3] >= VGA_WIDTH) continue; // Skip if out of x range.
+				if(writePixelY[3] <= 0 || writePixelY[3] >= VGA_HEIGHT) continue; // skip if out of y range.
+				writeIndex[0] = writePixelY[0]*VGA_WIDTH+writePixelX[0];
+				writeIndex[1] = writePixelY[1]*VGA_WIDTH+writePixelX[1];
+				writeIndex[2] = writePixelY[2]*VGA_WIDTH+writePixelX[2];
+				writeIndex[3] = writePixelY[3]*VGA_WIDTH+writePixelX[3];
+				writeBuffer[writeIndex[0]] = readPixel[0];
+				writeBuffer[writeIndex[1]] = readPixel[1];
+				writeBuffer[writeIndex[2]] = readPixel[2];
+				writeBuffer[writeIndex[3]] = readPixel[3];
+				xIter += 2;
+			}
+		yIter += 2;
+		}
+	}
+	// Set read complete to false.
+	VGA_SetReadCompleteFlag(canUseBuffer, false);
+	// Unlock buffer.
+	VGA_SetWriteCompleteFlag(canUseBuffer, true);
+}

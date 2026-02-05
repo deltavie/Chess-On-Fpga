@@ -1,0 +1,11 @@
+#include "sprites.h"
+
+using namespace sprites_h;
+
+spriteData getSpriteData(Sprites spriteName)
+{
+	spriteData data;
+	switch(spriteName){
+
+	}
+}

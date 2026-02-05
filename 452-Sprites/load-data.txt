@@ -1,0 +1,2 @@
+dow -data "C:/Users/ezt/Downloads/ENSC-452/452-Sprites/spritesheet.data" 0x020BB00C
+python convert-alpha.py "C:/Users/ezt/Downloads/ENSC-452/452-Sprites/spritesheet.png"

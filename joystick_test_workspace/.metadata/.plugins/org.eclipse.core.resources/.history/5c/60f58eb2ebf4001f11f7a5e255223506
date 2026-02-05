@@ -1,0 +1,9 @@
+#ifndef joystick.h
+#define joystick.h
+
+typedef struct Cursor {
+	float X;
+	float Y;
+} Cursor;
+
+#endif

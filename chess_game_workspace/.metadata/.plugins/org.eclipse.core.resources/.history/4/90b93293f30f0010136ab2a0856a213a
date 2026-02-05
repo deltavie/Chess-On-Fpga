@@ -1,0 +1,8 @@
+#include "deltaTime.h"
+#include "shared_ddr.h"
+
+uint32_t getDeltaTimeMS()
+{
+	uint32_t ms = 0;
+	return ms;
+}

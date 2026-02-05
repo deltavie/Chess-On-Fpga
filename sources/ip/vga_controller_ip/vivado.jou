@@ -1,0 +1,14 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Tue Apr  1 15:42:53 2025
+# Process ID: 28116
+# Current directory: C:/Users/ezt/Downloads/ENSC-452/sources/ip/vga_controller_ip
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent21968 C:\Users\ezt\Downloads\ENSC-452\sources\ip\vga_controller_ip\vga_controller_ip.xpr
+# Log file: C:/Users/ezt/Downloads/ENSC-452/sources/ip/vga_controller_ip/vivado.log
+# Journal file: C:/Users/ezt/Downloads/ENSC-452/sources/ip/vga_controller_ip\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/ezt/Downloads/ENSC-452/sources/ip/vga_controller_ip/vga_controller_ip.xpr
+update_compile_order -fileset sources_1

@@ -1,0 +1,7 @@
+#ifndef deltaTime_h
+#define deltaTime_h
+
+void initDeltaTime(long unsigned int *baseaddr_ptr);
+void markDeltaTime();
+
+#endif

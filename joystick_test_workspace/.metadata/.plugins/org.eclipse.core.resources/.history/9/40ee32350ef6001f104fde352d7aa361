@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include "xil_types.h"
+#include "xtmrctr.h"
+#include "xparameters.h"
+
+#include "xil_io.h"
+#include "xil_exception.h"
+#include "xscugic.h"
+#include <stdlib.h>
+#include <stdbool.h>
+
+#ifndef vga_h
+#define vga_h
+
+// Image buffers.
+int NUM_BYTES_BUFFER = 5242880;
+int displayed_image_buffer =  (int *)0x00900000;
+int stored_image_buffer = (int *)0x018D2008;
+
+// Screen width.
+#define VGA_WIDTH 1280
+#define VGA_HEIGHT 1024
+
+// Functions.
+void VGA_Initialize();
+void VGA_Main(int* buffer);
+#endif

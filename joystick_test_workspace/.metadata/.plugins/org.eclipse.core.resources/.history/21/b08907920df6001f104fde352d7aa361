@@ -1,0 +1,40 @@
+#include "vga.h"
+#include "timer_interrupt.h"
+
+// Timer interrupt.
+XTmrCtr VGA_TimerInstancePtr;
+
+// Where image buffer starts.
+int NUM_BYTES_BUFFER = 5242880;
+int * displayed_image_buffer = (int *)0x00900000;
+int * stored_image_buffer = (int *)0x018D2008;
+
+void VGA_Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber)
+{
+	XTmrCtr_Stop(data,TmrCtrNumber);
+	XTmrCtr_Reset(data,TmrCtrNumber);
+	//Update Stuff
+	VGA_Main(front_buffer_pointer);
+	//Restart.
+	Timer_Interrupt_Start(VGA_TimerInstancePtr, 0);
+}
+
+void VGA_Initialize(){
+	// Setup interrupt.
+	Timer_Interrupt_Initialize(VGA_TimerInstancePtr, 0x0000000F, VGA_Timer_InterruptHandler);
+
+	// Clear buffers.
+	for(int y=0; y<VGA_HEIGHT; y++){
+		for(int x=0; x<VGA_WIDTH; x++){
+			displayed_image_buffer[y*VGA_WIDTH + x] = 0;
+			stored_image_buffer[y*VGA_WIDTH + x] = 0;
+		}
+	}
+
+	// Start interrupt.
+	Timer_Interrupt_Start(VGA_TimerInstancePtr, 0);
+}
+
+void VGA_Main(int* buffer){
+	memcpy(displayed_image_buffer, buffer, NUM_BYTES_BUFFER);
+}

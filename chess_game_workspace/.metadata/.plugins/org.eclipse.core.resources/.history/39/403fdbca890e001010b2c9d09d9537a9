@@ -1,0 +1,6 @@
+#ifndef deltaTime_h
+#define deltaTime_h
+
+long deltaTime = 0;
+
+#endif

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="ASCII"?>
+<sdkproject:SdkProject xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sdkproject="http://www.xilinx.com/sdkproject" name="audio_tut_app" location="C:/Users/ericD/Xilinx/ENSC-452/audio_tut_workspace/audio_tut_app" platform="C:/Users/ericD/Xilinx/ENSC-452/audio_tut_workspace/audio_tut_plat/export/audio_tut_plat/audio_tut_plat.xpfm" platformUID="xilinx:zed::0.0(custom)" systemProject="audio_tut_app_system" sysConfig="audio_tut_plat" runtime="C/C++" cpu="standalone_domain" cpuInstance="ps7_cortexa9_0" os="standalone" mssSignature="15bbc37e4d22c766a36a432e34568d5f">
+  <configuration name="Debug" id="xilinx.gnu.armv7.exe.debug.754970361">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+    <lastBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <configuration name="Release" id="xilinx.gnu.armv7.exe.release.517860716" dirty="true">
+    <configBuildOptions xsi:type="sdkproject:SdkOptions"/>
+  </configuration>
+  <template appTemplateName="empty_application"/>
+</sdkproject:SdkProject>

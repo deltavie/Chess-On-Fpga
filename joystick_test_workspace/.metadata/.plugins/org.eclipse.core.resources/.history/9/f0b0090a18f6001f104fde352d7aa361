@@ -1,0 +1,153 @@
+/******************************************************************************/
+/*                                                                            */
+/* basic_example.c -- Demo project for the PmodJSTK2 IP                       */
+/*                                                                            */
+/******************************************************************************/
+/*                                                                            */
+/* Author: Samuel Lowe` modified by Eric Tran                                 */
+/* Copyright 2016, Digilent Inc.                                              */
+/*                                                                            */
+/******************************************************************************/
+/* File Description:                                                          */
+/*                                                                            */
+/* This demo reads the calibrated data from the PmodJSTK2 and prints the X    */
+/* and Y values while mapping the axis to the LED. If the buttons on the      */
+/* JSTK2 are pressed, the LED will turn green                                 */
+/*                                                                            */
+/* Data can be received with a serial terminal application connected to your  */
+/* board and configured to use the appropriate baud rate below.               */
+/*                                                                            */
+/******************************************************************************/
+/* Revision History:                                                          */
+/*                                                                            */
+/*    06/27/2016(SamL):     Created                                           */
+/*    11/01/2017(atangzwj): Validated for Vivado 2016.4                       */
+/*    01/13/2018(atangzwj): Validated for Vivado 2017.4                       */
+/*                                                                            */
+/******************************************************************************/
+/* Baud Rates:                                                                */
+/*                                                                            */
+/* Microblaze: 9600 or what was specified in UARTlite core                    */
+/* Zynq: 115200                                                               */
+/*                                                                            */
+/******************************************************************************/
+
+// Libraries.
+#include <stdio.h>
+#include "PmodJSTK2.h"
+#include "sleep.h"
+#include "xil_cache.h"
+#include "xil_printf.h"
+
+// Project files.
+#include "joystick.h"
+#include "vga.h"
+#include "cursor.h"
+
+// Variables.
+PmodJSTK2 joystick;
+
+Cursor cursor;
+int cursorSpeed = 5;
+
+// Defines.
+// Joystick rest value is 128.
+#define JOYSTICK_REST_VALUE 128
+
+// Declarations.
+void PollJoystick();
+void Logic();
+
+int main()
+{
+	// Initialize.
+	JoystickInitialize(&joystick);
+	VGA_Initialize();
+	// Run.
+	xil_printf("\r\nLaunched!\r\n");
+	Logic();
+	// Cleanup.
+	JoysticksCleanup();
+	return 0;
+}
+
+void Logic()
+{
+	int* stored_buffer = VGA_GetStoredBuffer();
+	int buffer_bytes = VGA_GetBufferSize();
+	// Rasterize line.
+	int previousX = VGA_WIDTH/2;
+	int previousY = VGA_HEIGHT/2;
+	while(1)
+	{
+		PollJoystick();
+
+		// Center (0,0) at center.
+		int relativeX = cursor.X + VGA_WIDTH/2;
+		int relativeY = cursor.Y + VGA_HEIGHT/2;
+
+		// Rasterize line to new position.
+		int dx = relativeX - previousX;
+		int dy = relativeY - previousY;
+		float m = dy/dx;
+		for(int x= previousX; x <= relativeX; x++)
+		{
+			// Interpolate.
+			int y = m * (x-previousX) + previousY;
+
+			// Calculate new position.
+			int pixelLocation = (int)(y*VGA_WIDTH+x);
+			if (pixelLocation < 0) pixelLocation = 0;
+			if (pixelLocation >= buffer_bytes) pixelLocation = buffer_bytes-1;
+
+			// Draw.
+			stored_buffer[pixelLocation] = 0xFFFFFF;
+		}
+		previousX = relativeX;
+		previousY = relativeY;
+	}
+}
+
+void PollJoystick() {
+	JSTK2_Position position;
+	JSTK2_DataPacket rawdata;
+	float XDelta = 0, YDelta = 0;
+
+	// Get joystick x and y coordinate values
+	position = JSTK2_getPosition(&joystick);
+	// Get button states
+	rawdata = JSTK2_getDataPacket(&joystick);
+
+	// Move cursor based on joystick inputs.
+	XDelta = (float)(position.XData - JOYSTICK_REST_VALUE)/JOYSTICK_REST_VALUE * cursorSpeed;
+	YDelta = (float)(position.YData - JOYSTICK_REST_VALUE)/JOYSTICK_REST_VALUE * cursorSpeed;
+	cursor.X += XDelta;
+	cursor.Y -= YDelta; // Invert Y delta.
+
+	char log[100];
+	sprintf
+	(
+		log,
+		"X:%+.1f\tY:%+.1f%s%s\r\n",
+		cursor.X,
+		cursor.Y,
+		(rawdata.Jstk != 0) ? "\tJoystick pressed" : " ",
+		(rawdata.Trigger != 0) ? "\tTrigger pressed" : " "
+	);
+	xil_printf
+	(
+		"%s\r\n",
+		log
+	);
+
+	usleep(50000);
+
+	// Set led from btns and axis
+	if (rawdata.Jstk != 0 || rawdata.Trigger != 0)
+	{
+		JSTK2_setLedRGB(&joystick, 0, 255, 0);
+	} else {
+		JSTK2_setLedRGB(&joystick, position.XData, 0, position.YData);
+	}
+}
+

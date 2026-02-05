@@ -1,0 +1,16 @@
+#include "button.h"
+
+void Button::checkClick(Cursor &cursor)
+{
+	return;
+}
+
+void Button::checkHover(Cursor &cursor)
+{
+	return;
+}
+
+virtual void Button::onClick()
+{
+	return;
+}

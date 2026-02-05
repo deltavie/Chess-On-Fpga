@@ -1,0 +1,49 @@
+#include "vga.h"
+#include "timer_interrupt.h"
+
+// Timer interrupt.
+XTmrCtr VGA_TimerInstancePtr;
+
+// Where image buffer starts.
+int NUM_BYTES_BUFFER = 5242880;
+int * image_buffer_pointer = (int *)0x00900000;
+int * stored_buffer_pointer = (int *)0x018D2008;
+
+void VGA_Initialize(){
+	//-----------Setup Timer Interrupt---------------------------------------
+
+	xStatus = XTmrCtr_Initialize(&VGA_TimerInstancePtr,XPAR_AXI_TIMER_0_DEVICE_ID);
+
+	XTmrCtr_SetHandler(&VGA_TimerInstancePtr,
+	(XTmrCtr_Handler)VGA_Timer_InterruptHandler,
+	&VGA_TimerInstancePtr);
+
+	//Reset Values
+	XTmrCtr_SetResetValue(&VGA_TimerInstancePtr,0,0xF00F000);
+	//Interrupt Mode and Auto reload
+	XTmrCtr_SetOptions(&VGA_TimerInstancePtr,
+	XPAR_AXI_TIMER_0_DEVICE_ID,
+	(XTC_INT_MODE_OPTION | XTC_AUTO_RELOAD_OPTION ));
+
+	xStatus=ScuGicInterrupt_Init(XPAR_PS7_SCUGIC_0_DEVICE_ID,&VGA_TimerInstancePtr);
+
+
+	/*Enable the interrupt for the device and then cause (simulate) an interrupt so the handlers will be called*/
+	XScuGic_Enable(&InterruptController, 61);
+	XScuGic_SetPriorityTriggerType(&InterruptController, 61, 0xa0, 3);
+
+	// Clear buffers.
+	for(int y=0; y<VGA_HEIGHT; y++){
+		for(int x=0; x<VGA_WIDTH; x++){
+			image_buffer_pointer[y*VGA_WIDTH + x] = 0;
+			front_buffer_pointer[y*VGA_WIDTH + x] = 0;
+		}
+	}
+
+	// Start interrupt.
+	// XTmrCtr_Start(&VGA_TimerInstancePtr,0);
+}
+
+void VGA_Main(int* buffer){
+	memcpy(image_buffer_pointer, buffer, NUM_BYTES_BUFFER);
+}
